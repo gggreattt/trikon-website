@@ -39,6 +39,26 @@ if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecti
 document.querySelectorAll('main section:not(.journey) h2,main section p,.split canvas,.pick,.tiles button,details,.cards article').forEach(e=>{e.classList.add('rv');io.observe(e)})}
 })();
 
+// Particle morph
+(()=>{
+const s=document.getElementById('morph'),x=s.querySelector('canvas').getContext('2d'),name=s.querySelector('h2'),N=900,T=Math.PI*2;
+const tri=[[400,90],[730,660],[70,660]];
+const shapes=[
+ ['Triangle',i=>{const u=i/N*3,k=u|0,f=u-k,a=tri[k],b=tri[(k+1)%3];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}],
+ ['Sunflower',i=>{const r=11.5*Math.sqrt(i),t=i*2.39996;return[400+r*Math.cos(t),400+r*Math.sin(t)]}],
+ ['Rose curve',i=>{const t=i/N*T,r=340*Math.cos(4*t);return[400+r*Math.cos(t),400+r*Math.sin(t)]}],
+ ['Infinity',i=>{const t=i/N*T,q=1+Math.sin(t)**2;return[400+350*Math.cos(t)/q,400+350*Math.sin(t)*Math.cos(t)/q]}]];
+const P=shapes.map(v=>[...Array(N)].map((_,i)=>v[1](i)));
+function draw(){
+ const b=s.getBoundingClientRect(),p=Math.max(0,Math.min(1,-b.top/(b.height-innerHeight)))*3,k=Math.min(2,p|0);
+ let f=Math.max(0,Math.min(1,(p-k-.2)/.6));f=f*f*(3-2*f);
+ x.clearRect(0,0,800,800);x.fillStyle='#d9b362';
+ for(let i=0;i<N;i++){const a=P[k][i],c=P[k+1][i];x.fillRect(a[0]+(c[0]-a[0])*f-2,a[1]+(c[1]-a[1])*f-2,4,4)}
+ name.textContent=shapes[f>.5?k+1:k][0];
+}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+})();
+
 // Lorenz attractor
 (()=>{
 const c=document.querySelector('.lorenz canvas'),x=c.getContext('2d'),pts=[];
