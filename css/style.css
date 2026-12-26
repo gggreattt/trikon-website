@@ -185,10 +185,12 @@ h1{background:linear-gradient(100deg,#b88c38 20%,#fff0c4 45%,#b88c38 70%);backgr
 #rules button[aria-pressed=true]{background:#d9b36226;border-color:var(--c)}#again{margin-top:8px}
 #q,#q .katex-display,#q .katex-display>.katex,#q .katex-display>.katex>.katex-html{text-align:left}#q .katex-display{margin-left:0}#opts button{text-align:left}
 #find{font:inherit;padding:10px 18px;border-radius:40px;border:1px solid var(--gold);background:transparent;color:inherit;width:min(100%,360px)}
-
-.tri{width:100%;max-width:420px;justify-self:center;overflow:visible}
-.tri path{fill:none;stroke:#d9b362;stroke-width:2}
-.tri .in{stroke-width:1;opacity:.5}
-.tri circle{fill:#d9b362}
-.tri text{fill:currentColor;text-anchor:middle;font:italic 500 22px 'Playfair Display',serif}
-.tri a:hover text,.tri a:focus-visible text{fill:#d9b362;text-decoration:underline}
+/* logo intro */
+#intro{background:#050b0e;display:grid;place-items:center;transition:opacity .8s,transform .8s}
+#intro.out{background:#050b0e;opacity:0;transform:scale(1.12);pointer-events:none}
+#intro video{width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
+/* button text was gold on gold */
+.cards a.btn{color:var(--ink);display:inline-block;margin:18px 0 0;text-align:center}
+#intro.settle{background:transparent;pointer-events:none;transform:none;transition:background .9s .5s}
+#intro i{position:absolute;top:50%;left:50%;translate:-50% -50%;border-radius:50%;border:2px solid var(--gold);animation:pulse 1s ease-out forwards}
+@keyframes pulse{from{opacity:1;scale:1;box-shadow:0 0 30px var(--gold)}to{opacity:0;scale:1.7;box-shadow:0 0 0 transparent}}
