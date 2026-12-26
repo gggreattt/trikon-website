@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<link rel="icon" href="assets/logo.png"><meta charset="utf-8">
+<meta name="description" content="TRIKON, the Mathematics Society of NSUT: puzzles, workshops, projects, speaker sessions and research-based mathematics."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths Lab | TRIKON</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<nav class="top"><a class="home" href="index.html" aria-label="TRIKON home"><img src="assets/logo.png" alt=""></a><div><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="lab.html">Lab</a><a href="about.html">Who we are</a><a href="events.html">Events</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div></nav>
+<main>
+<section><div class="w split"><div><h2>Mandelbrot set</h2><p>Repeat z → z² + c and colour each c by how fast z escapes. Tap any edge to zoom in.</p><p class="means">Look closer. There is always more.</p><button class="btn" id="mr">Reset</button></div><canvas id="mb" width="600" height="450" role="img" aria-label="Mandelbrot set"></canvas></div></section>
+<section><div class="w split"><div><h2>Chaos</h2><p>Three double pendulums start 0.001 radians apart. Watch them disagree.</p><p class="means">No two minds take the same path.</p><button class="btn" id="pr">Restart</button></div><canvas id="dp" width="600" height="600" role="img" aria-label="Chaos"></canvas></div></section>
+<section><div class="w split"><div><h2>A fern from four equations</h2><p style="margin:14px 0">Start at (0, 0). Pick a rule at random, move the point, plot it, repeat. Tap a rule to see which part it draws.</p><div id="rules"><button aria-pressed="false" style="--c:#ffffff"><b>Stem</b> · chosen 1%<br><i>x′ = 0, y′ = 0.16y</i></button><button aria-pressed="false" style="--c:#8fc96b"><b>Smaller copy of the whole leaf</b> · chosen 85%<br><i>x′ = 0.85x + 0.04y, y′ = −0.04x + 0.85y + 1.6</i></button><button aria-pressed="false" style="--c:#e8b84a"><b>Left leaflet</b> · chosen 7%<br><i>x′ = 0.2x − 0.26y, y′ = 0.23x + 0.22y + 1.6</i></button><button aria-pressed="false" style="--c:#e0714f"><b>Right leaflet</b> · chosen 7%<br><i>x′ = −0.15x + 0.28y, y′ = 0.26x + 0.24y + 0.44</i></button></div><p>Points plotted: <b id="count">0</b></p><button class="btn" id="again">Grow again</button><p class="means">Small habits, patiently repeated, grow into something alive.</p></div><canvas id="fern" width="600" height="700" role="img" aria-label="Barnsley fern growing"></canvas></div></section>
+</main>
+<footer><p>TRIKON, The Mathematics Society of NSUT</p><p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Back to top</a></p><p>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</p></footer>
+<div id="sym" aria-hidden="true"></div>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/lab.js"></script>
+</body></html>
