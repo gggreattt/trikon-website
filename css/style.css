@@ -129,3 +129,66 @@ img,svg,canvas{max-width:100%}canvas{height:auto}
 @media(orientation:landscape) and (max-height:520px){.journey svg,.journey canvas{width:50vh}.journey h2{font-size:1.4rem;margin:0}.journey p,.journey h2::after{display:none}}
 @media(min-width:1600px){body{font-size:1.5rem}.w{max-width:1320px}}
 nav.top a.home{margin:0;padding:0;flex:none;line-height:0}
+/* intro */
+#intro{position:fixed;inset:0;z-index:20;background:var(--ink);display:grid;place-content:center;justify-items:center;gap:18px;cursor:pointer;transition:opacity .7s,clip-path .9s}
+#intro.out{opacity:0;clip-path:circle(0 at 50% 50%);pointer-events:none}
+#intro svg{width:min(62vw,280px)}#intro path,#intro circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease forwards}
+#intro path:nth-of-type(2){animation-delay:.4s}#intro path:nth-of-type(3){animation-delay:.8s}
+#intro b{font:700 2.4rem 'Playfair Display',serif;color:var(--gold);letter-spacing:.4em;padding-left:.4em;animation:rise 1s 1s both}
+#intro small{animation:rise 1s 1.5s both;opacity:.7}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+/* sleek */
+main{animation:rise .7s both}
+nav.top{background:#0d0c0acc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav.top div a{position:relative;padding-block:6px}
+nav.top div a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+nav.top div a:hover::after,nav.top a[aria-current]::after{transform:scaleX(1)}
+h1{background:linear-gradient(100deg,#b88c38 20%,#fff0c4 45%,#b88c38 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.btn{border-radius:40px;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px #d9b36266}
+.cards article{border:1px solid #b8904255;border-top:2px solid var(--gold);border-radius:14px;padding:20px;transition:transform .3s,box-shadow .3s}
+.cards article:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0004}
+.tiles button{border-radius:14px}
+#glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(#d9b36222,transparent 65%);left:-999px;top:0}
+.monogram{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font:700 2.6rem 'Playfair Display',serif;border:2px dashed var(--gold);margin:20px 0;position:relative}
+#ans[open] p{animation:rise .6s both}
+#meta{display:flex;gap:28px;flex-wrap:wrap;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1{color:var(--gold);background:none}}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro>div{position:relative;align-self:end;text-align:center;margin-top:62vh;display:grid;gap:12px}
+#intro b span{display:inline-block;animation:rise .6s both}#intro em{animation:rise 1s 2.5s both;color:var(--cream)}
+.ticker{overflow:hidden;border-block:1px solid #d9b36255;padding:14px 0;color:var(--gold);white-space:nowrap}
+.ticker div{display:flex;width:max-content;animation:slide 30s linear infinite}.ticker span{padding-right:.5em}
+@keyframes slide{to{transform:translateX(-50%)}}
+#mb,#dp,#ul{border:1px solid #d9b36255;border-radius:16px;width:100%}
+.split button{border:0;cursor:pointer;font:inherit;font-weight:700}
+#intro,#intro.out{background:none;clip-path:none}#intro small{position:absolute;bottom:24px;z-index:1;color:var(--gold)}
+.ticker div{animation-duration:120s}
+.means{font:italic 500 1.05rem 'Playfair Display',serif;letter-spacing:.04em;opacity:.7;margin:26px auto 0;text-align:center}
+.means::before{content:"✦";display:block;font-style:normal;font-size:.7rem;margin-bottom:8px;color:var(--gold)}
+.means.rv{opacity:0;filter:blur(6px);transition:opacity 1.8s .3s,filter 1.8s .3s,transform 1.8s .3s}.means.rv.in{opacity:.75;filter:none}
+#guess{font:inherit;padding:10px 16px;border-radius:40px;border:1px solid var(--gold);background:transparent;color:inherit;width:min(100%,280px)}
+#sol{margin-top:20px;animation:rise .7s both}#sol li{display:list-item;margin:10px 0 10px 22px;border:0;padding:0}#src a,#more{color:var(--gold);margin-right:18px}
+#photo{width:220px;border-radius:18px;border:3px solid var(--bronze);margin:20px 0;display:block}
+.ticker i{font-style:normal;margin:0 4.5rem}.ticker div{animation-duration:70s}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#opts button{font:inherit;color:inherit;background:transparent;border:1px solid #d9b36288;border-radius:14px;padding:16px;cursor:pointer;transition:transform .2s,background .2s}
+#opts button:hover:enabled{transform:translateY(-3px);background:#d9b3621f}#opts button.right{background:var(--gold);color:var(--ink);font-weight:700}
+#src{color:var(--gold)}
+.flow{overflow:hidden;height:140px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.flow svg{width:100%;height:100%}.flow text{font:italic 500 30px 'Playfair Display',serif;fill:var(--gold);letter-spacing:.06em;white-space:pre}
+#fern{width:100%;max-width:440px}
+.flow{height:90px}.flow text{font-size:19px;opacity:.32;font-weight:500}
+#fern{touch-action:pan-y;border:1px solid #d9b36255;border-radius:16px;background:radial-gradient(at 50% 90%,#d9b3621f,transparent 70%)}
+#q .katex-display{font-size:1.25em;margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:6px 0}#opts .katex{font-size:1.15em}
+#rules{display:grid;gap:10px}#rules button{font:inherit;font-size:1rem;font-weight:400;color:inherit;text-align:left;background:transparent;border:1px solid #d9b36255;border-left:6px solid var(--c);border-radius:10px;padding:10px 14px}
+#rules button[aria-pressed=true]{background:#d9b36226;border-color:var(--c)}#again{margin-top:8px}
+#q,#q .katex-display,#q .katex-display>.katex,#q .katex-display>.katex>.katex-html{text-align:left}#q .katex-display{margin-left:0}#opts button{text-align:left}
+#find{font:inherit;padding:10px 18px;border-radius:40px;border:1px solid var(--gold);background:transparent;color:inherit;width:min(100%,360px)}
+
+.tri{width:100%;max-width:420px;justify-self:center;overflow:visible}
+.tri path{fill:none;stroke:#d9b362;stroke-width:2}
+.tri .in{stroke-width:1;opacity:.5}
+.tri circle{fill:#d9b362}
+.tri text{fill:currentColor;text-anchor:middle;font:italic 500 22px 'Playfair Display',serif}
+.tri a:hover text,.tri a:focus-visible text{fill:#d9b362;text-decoration:underline}
